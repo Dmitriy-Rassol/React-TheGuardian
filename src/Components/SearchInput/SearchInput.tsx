@@ -1,18 +1,29 @@
 import "./SearchInput.css";
 import config from "@/shared/config";
 
+interface SearchInputProps {
+  topic: string;
+  category: string;
+  onTopicChange: (value: string) => void;
+  onCategoryChange: (value: string) => void;
+  onSearch: () => void;
+}
+
 const SearchInput = ({
   topic,
   category,
   onTopicChange,
   onCategoryChange,
-  onSearch
-}) => {
+  onSearch,
+}: SearchInputProps) => {
   return (
     <div className="search-container">
       <form
         className="search-container__form"
-        onSubmit={(e) => onSearch(e.preventDefault())}
+        onSubmit={(e) => {
+          e.preventDefault();
+          onSearch();
+        }}
       >
         <div>
           <select
@@ -26,7 +37,7 @@ const SearchInput = ({
                 <option key={categoryId} value={categoryId}>
                   {categoryName}
                 </option>
-              )
+              ),
             )}
           </select>
         </div>
@@ -46,8 +57,8 @@ const SearchInput = ({
             >
               <title id="title">Search Icon</title>
               <desc id="desc">A magnifying glass icon.</desc>
-              <g  fill="none" stroke="#ffffff">
-                <path  d="M18.5 18.3l-5.4-5.4" />
+              <g fill="none" stroke="#ffffff">
+                <path d="M18.5 18.3l-5.4-5.4" />
                 <circle cx="8" cy="8" r="7" />
               </g>
             </svg>

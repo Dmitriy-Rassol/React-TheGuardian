@@ -1,13 +1,69 @@
-# [React-TheGuardian](https://dmitriy-rassol.github.io/React-TheGuardian/)
+# React The Guardian
 
-## Новости сайта The Guardian
-![image](https://github.com/Dmitriy-Rassol/React-TheGuardian/assets/52157280/030f0735-bc6c-4c2d-8e4a-a14f4a29f8b9)
+Новостной портал с русскоязычным интерфейсом и материалами The Guardian на английском языке. На главной странице собраны ведущая статья, последние новости и подборка других публикаций. По нажатию на заголовок оригинал открывается в новой вкладке.
 
-# React + Vite
+[Демо на GitHub Pages](https://dmitriy-rassol.github.io/React-TheGuardian/) · [Guardian Open Platform](https://open-platform.theguardian.com/)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![Главная страница портала с фотографией ведущей статьи и колонкой последних новостей](docs/homepage.jpg)
 
-Currently, two official plugins are available:
+## Возможности
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Выбирайте раздел «Спорт», «Технологии», «Политика» или «Вокруг нас».
+- Ищите по заголовкам в текущей подборке по английским ключевым словам, например `climate change`. В выбранном разделе поиск ограничен его материалами.
+- Сохраняйте статьи в закладки и ищите по заголовкам в разделе «Сохранённые».
+- Выбирайте от 5 до 20 публикаций на странице и переключайтесь между светлой и тёмной темами.
+
+Закладки и выбранная тема хранятся в `localStorage` текущего браузера. Вёрстка адаптируется к ширине экрана.
+
+## Локальный запуск
+
+Понадобятся Node.js 24, npm и [ключ Guardian Open Platform](https://open-platform.theguardian.com/access/).
+
+### 1. Установите зависимости
+
+```bash
+git clone https://github.com/Dmitriy-Rassol/React-TheGuardian.git
+cd React-TheGuardian
+npm ci
+```
+
+### 2. Подключите API
+
+Создайте файл `.env.local` рядом с `package.json` и подставьте свой ключ вместо `your_api_key`.
+
+```dotenv
+GUARDIAN_API_KEY=your_api_key
+```
+
+Ключ нужен только скрипту загрузки. Браузер получает готовый файл `news.json` с того же сайта. Не добавляйте к имени переменной префикс `VITE_`.
+
+### 3. Загрузите новости и запустите приложение
+
+```bash
+npm run news
+npm run dev
+```
+
+Откройте [локальную страницу](http://localhost:5173/React-TheGuardian/) или адрес из терминала. Для обновления локальной подборки повторите `npm run news`.
+
+## Публикация на GitHub Pages
+
+1. В **Settings → Secrets and variables → Actions** создайте секрет репозитория `GUARDIAN_API_KEY`.
+2. В **Settings → Pages → Build and deployment** выберите **GitHub Actions**.
+3. Отправьте изменения в `master` или запустите [workflow](https://github.com/Dmitriy-Rassol/React-TheGuardian/actions/workflows/static.yml) вручную.
+
+GitHub Actions собирает сайт при каждом пуше в `master` и по расписанию дважды в час, на 12-й и 42-й минутах. Запуск по расписанию может задержаться. [Скрипт](scripts/news.ts) получает до 20 свежих публикаций для главной страницы и каждой из четырёх рубрик. Поиск и пагинация работают внутри выбранной подборки. При ошибке загрузки сайт сохраняет предыдущую версию.
+
+В Git не попадают `.env.local`, `public/news.json` и `dist/`. В опубликованную сборку входит только публичная подборка и файлы приложения.
+## Разработка
+
+Проект использует React 18, TypeScript в строгом режиме, Axios, Vite и CSS. Загрузка подборки и типы ответов находятся в [src/api.ts](src/api.ts), настройки рубрик и размеров страницы — в [src/shared/config.ts](src/shared/config.ts).
+
+| Команда | Назначение |
+| --- | --- |
+| `npm run news` | Обновить локальную подборку |
+| `npm run dev` | Запустить сервер разработки |
+| `npm run type-check` | Проверить типы без сборки |
+| `npm run lint` | Проверить код с помощью ESLint |
+| `npm run build` | Проверить типы и собрать приложение в `dist/` |
+| `npm run preview` | Открыть локально последнюю сборку |

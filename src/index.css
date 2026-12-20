@@ -1,33 +1,77 @@
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(0, 0, 0, 0.87);
-  background-color: #f8f8f8;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --bg: #fcfbf8;
+  --ink: #191916;
+  --muted: #676760;
+  --rule: #d6d5ce;
+  --red: #b63223;
+  --soft: #f0efe9;
+  color-scheme: light;
 }
-
-a {
-  font-weight: 500;
-  color: #ff7a0e;
-  text-decoration: inherit;
+:root[data-theme="dark"] {
+  --bg: #191a19;
+  --ink: #f4f1e9;
+  --muted: #b9b9af;
+  --rule: #464640;
+  --red: #ff8371;
+  --soft: #2a2b29;
+  color-scheme: dark;
 }
-a:hover {
-  color: #fc8f36;
+* {
+  box-sizing: border-box;
 }
-
-body {
+body,
+h1,
+h2,
+h3 {
   margin: 0;
 }
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px Arial,
+    sans-serif;
 }
-
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+button,
+input,
+select {
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  padding: 0;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+button:hover,
+a:hover h3,
+button[aria-pressed="true"],
+h1 span {
+  color: var(--red);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  color: inherit;
+}
+a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
